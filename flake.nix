@@ -67,6 +67,15 @@
           e2ePort = toString (SA_PORT + 5);
           # reads sites_panel and posts leads to the conductor; devops wires both addresses
           connected = true;
+          # every key of its k8s Secret the server reads (deploy/config.nix); devops sets LEAD_WEBHOOK_URL, which refuses to start without the other two
+          secretEnv = {
+            LEAD_WEBHOOK_KEY_ID = "required";
+            LEAD_WEBHOOK_SECRET = "required";
+            SMTP_URL = "optional";
+            SMS_TOKEN = "optional";
+            LEAD_NOTIFY_TO = "optional";
+            LEAD_NOTIFY_FROM = "optional";
+          };
           # `nix run .#figma` renders into it (the figma-render skill)
           figmaFile = "pJsZ5LBU3VuhRHqI8IVADy";
           buildFiles = [
@@ -250,7 +259,7 @@
             ];
             other.augment = [ "loc-badge" ];
           };
-          containerRelease = { registry = "ghcr.io/ev-service-arb"; };
+          containerRelease = { };
           figma = { on = "gha"; };
           publishCachix = "valeratrades";
           # e2e compares every PR's render to these by its tolerance; this holds a refresh to CI's render
