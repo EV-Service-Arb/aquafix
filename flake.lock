@@ -295,16 +295,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796320527,
-        "narHash": "sha256-uJl7EQtQNVX4EmZSeOomyihfrdpnldc7U1Q+fy3IdyE=",
+        "lastModified": 1796334989,
+        "narHash": "sha256-3yyexYCUemDNtL4cOuypBAw3mXnZ5ZQ45u9zmMNzMWY=",
         "owner": "EV-Service-Arb",
         "repo": "sites_tools",
-        "rev": "2fe687f10d8be0aa701455b63a715c881f59575a",
+        "rev": "6b4f6fd2a0f577e20304ac8b516584547d67a8f7",
         "type": "github"
       },
       "original": {
         "owner": "EV-Service-Arb",
-        "ref": "@evinvest/sites-tools-v0.34.1",
+        "ref": "@evinvest/sites-tools-v0.34.2",
         "repo": "sites_tools",
         "type": "github"
       }

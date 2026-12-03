@@ -8,7 +8,7 @@
     v_flakes.url = "github:valeratrades/v_flakes?ref=v1.6";
     # sites_tools at the tag of the @evinvest/sites-tools version in
     # package-lock.json — mkLanding refuses a mismatch.
-    sites_tools.url = "github:EV-Service-Arb/sites_tools?ref=@evinvest/sites-tools-v0.34.1";
+    sites_tools.url = "github:EV-Service-Arb/sites_tools?ref=@evinvest/sites-tools-v0.34.2";
     sites_tools.inputs.v_flakes.follows = "v_flakes";
   };
 
@@ -18,7 +18,7 @@
   # release tag.
   outputs = { self, v_flakes, sites_tools }:
     let
-      # aquafix's port in sites' ten of SA_PORT_RANGE: site_conductor's docs/port_range.md
+      # aquafix's port in sites' ten of SA_PORT_RANGE: conductor's docs/port_range.md
       SA_PORT = 52821;
       inherit (v_flakes) flake-utils pre-commit-hooks;
       manifest = builtins.fromJSON (builtins.readFile ./package.json);
