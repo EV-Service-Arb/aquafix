@@ -2,7 +2,7 @@ import { quoteRoute } from "@/shared/lib/sites-tools/next";
 import { copyFor } from "@/entities/content";
 import { experimentLeads } from "@/features/experiments/server";
 import { contactOf } from "@/entities/place";
-import { notifier, webhook } from "@/features/quote-form/server";
+import { booking, notifier, webhook } from "@/features/quote-form/server";
 import { serverEnv } from "@/shared/config/env";
 import { QA_COOKIE } from "@/shared/config/experiments";
 import { CARD, site } from "@/shared/config/site";
@@ -28,6 +28,7 @@ const post = quoteRoute(site, {
   defer: leads.defer,
   notifier,
   webhook,
+  booking,
   // The self-contained 500 when the store refused the lead: the point's phone,
   // in the page's language.
   unavailable: (locale, place) => {

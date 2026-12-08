@@ -64,8 +64,8 @@ export default defineConfig({
   // once squeezed the headline to a 100px column at 768), so it gets a project
   // of its own — for the sections that change shape there, and nothing else.
   projects: [
-    { name: "desktop", testIgnore: "messenger.spec.ts", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile", testIgnore: "messenger.spec.ts", use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 } } },
+    { name: "desktop", testIgnore: ["messenger.spec.ts", "*.stack.spec.ts"], use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    { name: "mobile", testIgnore: ["messenger.spec.ts", "*.stack.spec.ts"], use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 } } },
     // `lead_channel`'s boards are drawn only for a point with its own
     // WhatsApp: their own server (`webServer` below), at Figma's 390.
     {

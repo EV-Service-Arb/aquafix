@@ -31,6 +31,15 @@ export const URGENCY_FIELD = "urgency";
 export const URGENCY_LATER = "later";
 
 /**
+ * The booking card's contact (`BookingCard`): a name, the street address the
+ * plumber drives to — posted under its own name, as the panel reads it
+ * (`pii.address`), in place of the postcode — and what is wrong, in words.
+ */
+export const NAME_FIELD = "name";
+export const ADDRESS_FIELD = "address";
+export const ISSUE_FIELD = "issue";
+
+/**
  * The one rule worth enforcing: a lead with no way to reach the customer is
  * not a lead. The phone is kitstart's rule — the one the form blocks on, so the
  * server never refuses a number the form let through (the landing contract
@@ -41,11 +50,11 @@ export const URGENCY_LATER = "later";
  * phone (one typed is still held to the rule), and the commune is not asked
  * either — the message carries it when it was filled.
  */
-export function quoteRule(lead: Pick<LeadCandidate, "locality" | "mobile" | "channel">): LeadRejection | null {
+export function quoteRule(lead: Pick<LeadCandidate, "locality" | "mobile" | "channel" | "extras">): LeadRejection | null {
   const phone = validateLead(lead);
   if (phone) return phone;
   if (isMessengerChannel(lead.channel)) return null;
-  if (lead.locality.trim() === "") return { field: "locality", why: "the town or postcode we would drive to" };
+  if (lead.locality.trim() === "" && (lead.extras[ADDRESS_FIELD] ?? "").trim() === "") return { field: "locality", why: "the town or postcode we would drive to" };
   return null;
 }
 
@@ -61,7 +70,12 @@ export const LEAD: LeadSchema<JobId> = {
   subjects: JOB_IDS,
   wire: { subject: "job", locality: "zip", mobile: "mobile" },
   // Declared, or the server drops what the intro question posts.
-  extras: [{ name: URGENCY_FIELD, max: 16 }],
+  extras: [
+    { name: URGENCY_FIELD, max: 16 },
+    { name: NAME_FIELD, max: 100 },
+    { name: ADDRESS_FIELD, max: 200 },
+    { name: ISSUE_FIELD, max: 500, multiline: true },
+  ],
   validate: quoteRule,
   mobileFormat: "e164",
 };

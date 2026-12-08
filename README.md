@@ -109,6 +109,13 @@ nix run .#dev
 - `POSTHOG_KEY` — unset, analytics sends nothing.
 
 A point is then `http://clermont-ferrand.localhost:$PORT/fr`.
+
+With the stack up, native booking end to end (Lyon Est in the calendar "Plumbing · Lyon", made on the first run):
+
+```sh
+SA_CONDUCTOR_ORIGIN=<the conductor> AQUAFIX_STACK_PORT=<aquafix's port> \
+  node tests/e2e/node_modules/@playwright/test/cli.js test -c tests/e2e/stack.config.ts
+```
 Each arm of the lead form test is one link away: `/fr?ab_lead_form=a`, `b` or `c`
 (docs/EXPERIMENTS.md).
 

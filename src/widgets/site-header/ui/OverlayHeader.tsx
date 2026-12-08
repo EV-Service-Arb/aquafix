@@ -24,7 +24,7 @@ import { NavDrawer } from "./NavDrawer";
  * the menu, which also carries the phone the row has no room for, and on a
  * phone the button and the language switch.
  */
-export function OverlayHeader({ copy, point }: { copy: Copy; point: PlaceView }) {
+export function OverlayHeader({ copy, point, cta }: { copy: Copy; point: PlaceView; cta: string }) {
   const { t } = copy;
   const { phone } = contactOf(point.place);
   const hrefs = perLocale(l => point.href("", l));
@@ -75,7 +75,7 @@ export function OverlayHeader({ copy, point }: { copy: Copy; point: PlaceView })
           data-intent="form_open"
           className={`hidden md:inline-flex ${CTA_FACE}`}
         >
-          {t.home.cta}
+          {cta}
         </Button>
         <NavDrawer copy={copy} point={point} className="md:-ml-4 lg:hidden">
           <MenuExtras copy={copy} point={point} hrefs={hrefs} phone={phone} inRowFrom="md:hidden" />

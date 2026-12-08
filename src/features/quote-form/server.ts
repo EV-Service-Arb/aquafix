@@ -1,11 +1,14 @@
 import "server-only";
-import { leadWebhook, type LeadWebhook } from "@/shared/lib/sites-tools/server";
+import { createBookingSource, leadWebhook, type LeadWebhook } from "@/shared/lib/sites-tools/server";
 import { serverEnv } from "@/shared/config/env";
 import { site } from "@/shared/config/site";
 import { jobLabelFr } from "./lib/job-label";
 
 export { notifier, NOTIFIER_OPTIONS } from "./api/notify";
 export { jobLabelFr };
+
+/** The point's free starts and a held booking's pay link, from sites_panel; no native booking without it. */
+export const booking = createBookingSource(site);
 
 let hook: LeadWebhook | null | undefined;
 

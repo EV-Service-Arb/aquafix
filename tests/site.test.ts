@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 import { site } from "@/shared/config/site";
 
 const ROOT = join(import.meta.dirname, "..");
-const PRICED_ONLY: readonly string[] = ["/quote/booking", "/quote/confirm"];
 // kitstart 0.20 types the list as a tuple of literals; the checks below compare it with plain strings.
+const PRICED_ONLY: readonly string[] = ["/quote/booking", "/quote/confirm"];
 const NON_PAGE: readonly string[] = NON_PAGE_ROUTES;
 
 describe("the site composition root", () => {
@@ -23,7 +23,8 @@ describe("the site composition root", () => {
     const routes = readdirSync(join(ROOT, "app"), { withFileTypes: true })
       .filter(e => (e.isDirectory() && !e.name.startsWith("[")) || special[e.name])
       .map(e => special[e.name] ?? `/${e.name}`);
-    const mounted = NON_PAGE.filter(r => !PRICED_ONLY.includes(r));
+    // Under `/quote`, which lets its sub-routes through with it.
+    const mounted = NON_PAGE.filter(r => !r.startsWith("/quote/"));
     expect([...routes].sort()).toEqual([...mounted].sort());
     expect(existsSync(join(ROOT, "public")) ? readdirSync(join(ROOT, "public")) : []).toEqual([]);
   });

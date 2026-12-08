@@ -144,6 +144,19 @@ export interface UrgencyCopy {
   callSubmit: string;
 }
 
+export interface BookingCardCopy {
+  /** The header's CTA and the card's heading. */
+  cta: string;
+  title: string;
+  lede: string;
+  nameLabel: string;
+  addressLabel: string;
+  issueLabel: string;
+  issuePlaceholder: string;
+  /** Under the slot once booked: the call before the visit. */
+  bookedLede: string;
+}
+
 export interface HomeCopy {
   eyebrow: Said;
   /** Three lines, hard-broken; none longer than ~15 characters. */
@@ -224,6 +237,8 @@ export interface Text extends CoreText<PageKey, Facts> {
   menuLabel: string;
   whatsappMessage: Said;
   quoteForm: QuoteFormCopy;
+  /** The native booking card, in the hero's place where the point books in its calendar. */
+  bookingCard: BookingCardCopy;
   jobs: Record<JobId, string>;
   /** A job on a card of the lead form, under `sm`, where the whole label would wrap to four lines. */
   jobsShort: Record<JobId, string>;
@@ -263,6 +278,8 @@ export interface Text extends CoreText<PageKey, Facts> {
   thanks: StatusCopy;
   /** After "call me back": a call, not the quote's SMS — and no time we cannot keep. */
   thanksCallback: StatusCopy;
+  /** A native slot booked by a plain post; the page says the slot before `body`. */
+  thanksBooked: StatusCopy;
   backHome: string;
   tryAgain: string;
   langLabel: string;

@@ -1,7 +1,8 @@
 import { Badge } from "@evinvest/uikit";
 import type { Copy } from "@/entities/content";
 import type { PlaceView } from "@/entities/place";
-import { QuoteForm } from "@/features/quote-form";
+import { BookingCard, QuoteForm } from "@/features/quote-form";
+import type { Slots } from "@/shared/lib/sites-tools";
 import { PHOTO_SETS } from "@/shared/assets/photos";
 import { CONTROL, type Assignment } from "@/shared/config/experiments";
 import { EYEBROW } from "@/shared/ui/BandHead";
@@ -33,18 +34,21 @@ const BELOW_MD = "(max-width: 47.99rem)";
  * across its top third, which puts a second wordmark under the header.
  *
  * `variants` is the visitor's A/B assignment (docs/EXPERIMENTS.md); the
- * control is the page as described above.
+ * control is the page as described above. A point that books in its calendar
+ * (`slots`) has the booking card in the form's place, whatever the arm.
  */
 export function Hero({
   copy,
   point,
   renderedAt,
   variants = CONTROL,
+  slots,
 }: {
   copy: Copy;
   point: PlaceView;
   renderedAt: number;
   variants?: Assignment;
+  slots: Slots | null;
 }) {
   const { t, f } = copy;
   const h = t.home;
@@ -88,13 +92,11 @@ export function Hero({
           </ul>
         </div>
         <div className="w-full md:max-w-[560px] lg:w-[460px] lg:shrink-0">
-          <QuoteForm
-            copy={copy}
-            point={point}
-            renderedAt={renderedAt}
-            arm={variants.lead_form}
-            channelArm={variants.lead_channel}
-          />
+          {slots ? (
+            <BookingCard copy={copy} point={point} renderedAt={renderedAt} slots={slots} />
+          ) : (
+            <QuoteForm copy={copy} point={point} renderedAt={renderedAt} arm={variants.lead_form} channelArm={variants.lead_channel} />
+          )}
         </div>
       </div>
     </section>

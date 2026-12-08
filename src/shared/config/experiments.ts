@@ -7,29 +7,29 @@ import type { ExperimentConfig, OverriddenConfig, Variant } from "@evinvest/expe
  * proxy spells a visitor's whole assignment into the path (`~ab`), so every
  * combination is its own cached page.
  *
- * The weights, `enabled` and `holdout` here are the defaults: the Service-Arb
- * panel overrides them without a deploy (`features/experiments`, applied with
- * `applyOverrides`). `enabled: false` ends a test: everyone gets `a`, stored
+ * Every variant gets an equal share; `enabled` and `holdout` here are the
+ * defaults: the Service-Arb panel overrides them, the weights too, without a
+ * deploy (`features/experiments`, applied with `applyOverrides`). `enabled: false` ends a test: everyone gets `a`, stored
  * cookies are ignored and forcing is refused. The variants are the code's
  * alone. Shipping a winner means moving it into the control code and deleting
  * the entry.
  */
 export const EXPERIMENTS = {
   /** Mobile hero: a full-width call button first, the form behind a link. */
-  hero_call_first: { variants: ["a", "b"], weights: [1, 1], enabled: true },
+  hero_call_first: { variants: ["a", "b"], enabled: true },
   /**
    * Lead form: the compact card on one screen (`a`), one question per screen
    * (`b`), or "how urgent?" first (`c`). `a` and `b` are vifnet's arms under
    * the same key, so the two brands' results pool; `c` is this brand's own.
    */
-  lead_form: { variants: ["a", "b", "c"], weights: [1, 1, 1], enabled: true },
+  lead_form: { variants: ["a", "b", "c"], enabled: true },
   /**
    * How the card offers WhatsApp and the brand's Telegram bot
    * (MESSENGER-CHANNELS-SPEC §4): `a` the control, `b`–`g` the Figma boards
    * AQ-1…AQ-6. Any arm but `a` draws the compact card, whatever `lead_form`
    * says — the `lead_form` events of such a visitor say `superseded`.
    */
-  lead_channel: { variants: ["a", "b", "c", "d", "e", "f", "g"], weights: [1, 1, 1, 1, 1, 1, 1], enabled: true },
+  lead_channel: { variants: ["a", "b", "c", "d", "e", "f", "g"], enabled: true },
 } as const satisfies ExperimentConfig;
 
 export type ExperimentId = keyof typeof EXPERIMENTS;
