@@ -151,6 +151,8 @@ export interface BookingCardCopy {
   lede: string;
   nameLabel: string;
   addressLabel: string;
+  /** An address with its postcode: the postcode picks who can come. */
+  addressPlaceholder: string;
   issueLabel: string;
   issuePlaceholder: string;
   /** Under the slot once booked: the call before the visit. */

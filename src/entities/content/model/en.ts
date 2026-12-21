@@ -168,6 +168,7 @@ export const EN = {
     lede: "Flat price, guaranteed slot, no call-out fee.",
     nameLabel: "Name",
     addressLabel: "Address",
+    addressPlaceholder: "12 rue Paul Bert, 69003 Lyon",
     issueLabel: "What’s wrong",
     issuePlaceholder: "The kitchen sink won’t drain…",
     bookedLede: "A plumber calls you 30 min before.",

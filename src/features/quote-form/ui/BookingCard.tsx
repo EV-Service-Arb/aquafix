@@ -7,8 +7,8 @@ import { STEPS } from "./parts";
 
 export type BookingCardCopy = CopyOf<Pick<Text, "quoteForm" | "bookingCard" | "jobs">>;
 
-/** Three screens (Figma 18f): the job, the slot, then who and where — the address posted as itself (`ADDRESS_FIELD`). */
-const SCREENS = [{ ask: ["need"] }, { ask: ["slot"] }, { ask: ["name", "phone", "locality"] }];
+/** The job, where (the address posted as itself, `ADDRESS_FIELD`; its postcode narrows the starts), the slot, then who. */
+const SCREENS = [{ ask: ["need"] }, { ask: ["locality"] }, { ask: ["slot"] }, { ask: ["name", "phone"] }];
 
 /**
  * The hero's card at a point that books in its calendar: kitstart's
@@ -56,6 +56,7 @@ export function BookingCard({ copy, point, renderedAt, slots }: { copy: BookingC
         lede: b.lede,
         needLabel: q.jobLabel,
         localityLabel: b.addressLabel,
+        localityPlaceholder: b.addressPlaceholder,
         nameLabel: b.nameLabel,
         phoneLabel: q.mobileLabel,
         phonePlaceholder: q.mobilePlaceholder,

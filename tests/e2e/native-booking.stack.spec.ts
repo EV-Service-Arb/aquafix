@@ -116,11 +116,12 @@ test("a visitor books a slot through the card; the lead is booked with a worker"
   const form = page.locator("#quote-form");
   await expect(card.getByText("Réservez votre plombier")).toBeVisible();
   await card.locator("input[name=job][value=blocked_drain]").click();
+  await form.locator("input[name=address]").fill("12 rue Paul Bert, 69003 Lyon");
+  await card.getByRole("button", { name: /^Continuer/ }).click();
   await pickStart(page, at);
   await card.getByRole("button", { name: /^Continuer · / }).click();
   await form.locator("input[name=name]").fill("Léa Martin");
   await form.locator("input[name=mobile]").fill(mobile);
-  await form.locator("input[name=address]").fill("12 rue Paul Bert, 69003 Lyon");
   await form.locator("textarea[name=issue]").fill("L’évier ne se vide plus.");
   // The time trap: a person takes longer than the minimum.
   await page.waitForTimeout(2500);
@@ -153,11 +154,12 @@ test("the last free start: two askers at once, one booked, the other slot_taken;
   const card = page.locator("#quote");
   const form = page.locator("#quote-form");
   await card.locator("input[name=job][value=blocked_drain]").click();
+  await form.locator("input[name=address]").fill("12 rue Paul Bert, 69003 Lyon");
+  await card.getByRole("button", { name: /^Continuer/ }).click();
   await pickStart(page, contested);
   await card.getByRole("button", { name: /^Continuer · / }).click();
   await form.locator("input[name=name]").fill("Léa Martin");
   await form.locator("input[name=mobile]").fill(freshMobile("06"));
-  await form.locator("input[name=address]").fill("12 rue Paul Bert, 69003 Lyon");
 
   // One worker takes it; then two ask for the last of it at once.
   expect((await plainBooking(request, contested)).headers()["location"]).toContain("booked=");

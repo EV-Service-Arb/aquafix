@@ -166,6 +166,7 @@ export const FR = {
     lede: "Prix fixe, créneau garanti, sans frais de déplacement.",
     nameLabel: "Nom",
     addressLabel: "Adresse",
+    addressPlaceholder: "12 rue Paul Bert, 69003 Lyon",
     issueLabel: "Ce qui ne va pas",
     issuePlaceholder: "L’évier de la cuisine ne se vide plus…",
     bookedLede: "Un plombier vous appelle 30 min avant.",
