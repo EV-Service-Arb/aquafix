@@ -36,7 +36,7 @@ export function Coverage({ copy, point }: { copy: Copy; point: PlaceView }) {
           <BandHead eyebrow={h.coverageEyebrow(f)} title={h.coverageTitle} lede={h.coverageLede(f)} />
         </div>
         <div className="flex flex-col gap-6 lg:flex-1">
-          <AreaChips areas={servedLocalities(place)} chipClassName={CHIP} />
+          <AreaChips areas={servedLocalities(place).map(c => c.name)} chipClassName={CHIP} />
           {front?.landmark && <p className="text-[14.5px] text-ink-soft">{front.landmark[locale]}</p>}
           <div className="flex flex-col gap-1.5 text-[15px]">
             {/* One line on a phone, three from `md`: the frame's two layouts. */}

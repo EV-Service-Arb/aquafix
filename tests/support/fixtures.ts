@@ -20,7 +20,11 @@ export function withFront(place: Place, front: Partial<Omit<Storefront, "kind">>
 /** Every publication field filled — the shape an owner-completed point has. */
 export function publishedClermontFerrand(overrides: Partial<Place> = {}, front: Partial<Omit<Storefront, "kind">> = {}): Place {
   const place = clermontFerrand({
-    serviceArea: [{ kind: "localities", names: ["Clermont-Ferrand", "Chamalières", "Aubière"] }],
+    serviceArea: [{ kind: "localities", communes: [
+      { name: "Clermont-Ferrand", postalCodes: ["63000", "63100"] },
+      { name: "Chamalières", postalCodes: ["63400"] },
+      { name: "Aubière", postalCodes: ["63170"] },
+    ] }],
     hours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "21:00" }],
     ...overrides,
   });

@@ -92,11 +92,14 @@ describe("golden: sitemap and robots", () => {
       out[`baked ${h}`] = await render(h);
     }
     vi.stubEnv("SITES_PANEL_INTERNAL_URL", "https://live.example/api/internal");
-    // The source's wire shape: communes as a list of names.
     const live = {
       storefrontPhoto: "https://cdn.example/clermont-ferrand.jpg",
       landmark: { fr: "Près des fontaines pétrifiantes", en: "Near the petrifying fountains" },
-      serviceArea: ["Clermont-Ferrand", "Chamalières", "Aubière"],
+      serviceArea: [
+        { name: "Clermont-Ferrand", postalCodes: ["63000", "63100"] },
+        { name: "Chamalières", postalCodes: ["63400"] },
+        { name: "Aubière", postalCodes: ["63170"] },
+      ],
       hours: PUBLISHED.hours,
     };
     vi.stubGlobal(

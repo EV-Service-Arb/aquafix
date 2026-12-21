@@ -16,7 +16,7 @@ export function Footer({ copy, point }: { copy: Copy; point: PlaceView }) {
   const front = storefrontOf(point.place);
   const cols = t.footer.columns;
   const company = t.footer.company;
-  const areas = servedLocalities(point.place);
+  const areas = servedLocalities(point.place).map(c => c.name);
   const hours = hoursText(point.place.hours, copy.locale);
   return (
     <footer id="footer" className="dark bg-background px-[var(--page-px)] pt-9 md:pt-14">

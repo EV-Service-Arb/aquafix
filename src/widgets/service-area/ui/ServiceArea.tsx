@@ -25,7 +25,7 @@ export function ServiceArea({ copy, point }: { copy: Copy; point: PlaceView }) {
           <Display>{head.title(f)}</Display>
           <p className="text-[15px] leading-[1.62] text-ink-soft md:text-[16.5px]">{head.lede}</p>
         </div>
-        <AreaChips areas={servedLocalities(point.place)} className={`${CHIPS} lg:flex-1`} chipClassName={CHIP} />
+        <AreaChips areas={servedLocalities(point.place).map(c => c.name)} className={`${CHIPS} lg:flex-1`} chipClassName={CHIP} />
       </div>
     </Section>
   );
