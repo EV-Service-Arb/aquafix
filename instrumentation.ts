@@ -10,7 +10,8 @@
  * previous process queued is delivered without waiting for the next lead.
  * Through that same outbox the panel is told which experiments this build
  * runs (`experiments.declared`), so its screen offers their weights and kill
- * switch; that never fails the start.
+ * switch; that never fails the start. It is told the brand's name too
+ * (`brand.declared`): the panel's texts to a customer name it by.
  */
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
@@ -24,5 +25,6 @@ export async function register(): Promise<void> {
   // for while one runs shares it — a declaration queued after would wait for
   // the next interval.
   declareExperiments(webhook, EXPERIMENTS, { summaries: EXPERIMENT_SUMMARIES });
+  webhook()?.declareBrand();
   webhook()?.start();
 }
